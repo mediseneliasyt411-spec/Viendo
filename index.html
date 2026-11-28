@@ -1,345 +1,49 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Una pregunta importante</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap');
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1950&q=80') no-repeat center center fixed;
-      background-size: cover;
-      font-family: 'Inter', sans-serif;
-      overflow: hidden;
-      position: relative;
-    }
-
-    body::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.3), rgba(15, 23, 42, 0.55));
-      z-index: 0;
-    }
-
-    .heart {
-      position: absolute;
-      font-size: 18px;
-      opacity: 0.6;
-      animation: floatHeart 9s linear infinite;
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    @keyframes floatHeart {
-      0% {
-        transform: translateY(100vh) rotate(0deg);
-        opacity: 0;
-      }
-      10% { opacity: 0.7; }
-      90% { opacity: 0.7; }
-      100% {
-        transform: translateY(-10vh) rotate(360deg);
-        opacity: 0;
-      }
-    }
-
-    .container {
-      position: relative;
-      z-index: 10;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      padding: 50px 45px 45px;
-      border-radius: 24px;
-      box-shadow: 
-        0 32px 64px rgba(0, 0, 0, 0.22),
-        0 0 0 1px rgba(255, 255, 255, 0.4);
-      text-align: center;
-      max-width: 460px;
-      width: 91%;
-      animation: fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .couple {
-      font-size: 64px;
-      margin-bottom: 12px;
-      display: inline-block;
-      animation: gentleBounce 3s ease-in-out infinite;
-    }
-
-    @keyframes gentleBounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
-
-    h1 {
-      font-family: 'Cormorant Garamond', serif;
-      color: #9f1239;
-      font-size: 32px;
-      line-height: 1.3;
-      margin-bottom: 16px;
-      font-weight: 700;
-    }
-
-    .subtitle {
-      color: #475569;
-      font-size: 15.5px;
-      line-height: 1.7;
-      margin-bottom: 36px;
-    }
-
-    .buttons {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    button {
-      padding: 15px 38px;
-      font-size: 16px;
-      font-weight: 600;
-      border: none;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      min-width: 230px;
-    }
-
-    #yes {
-      background: #be123c;
-      color: white;
-      box-shadow: 0 10px 25px rgba(190, 18, 60, 0.3);
-    }
-
-    #yes:hover {
-      background: #9f1239;
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(190, 18, 60, 0.4);
-    }
-
-    #no {
-      background: transparent;
-      color: #64748b;
-      border: 1.5px solid #e2e8f0;
-    }
-
-    #no:hover {
-      background: #f8fafc;
-      border-color: #cbd5e1;
-    }
-
-    .response {
-      display: none;
-      animation: fadeIn 0.8s ease;
-    }
-
-    .response .couple {
-      font-size: 72px;
-    }
-
-    .response h2 {
-      font-family: 'Cormorant Garamond', serif;
-      color: #9f1239;
-      font-size: 30px;
-      margin-bottom: 14px;
-      line-height: 1.3;
-    }
-
-    .response p {
-      font-size: 16px;
-      color: #475569;
-      line-height: 1.7;
-    }
-
-    .music-btn {
-      position: fixed;
-      bottom: 28px;
-      right: 28px;
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.95);
-      border: none;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
-      cursor: pointer;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      transition: all 0.3s ease;
-    }
-
-    .music-btn:hover {
-      transform: scale(1.1);
-      background: white;
-    }
-
-    .confetti {
-      position: fixed;
-      width: 9px;
-      height: 9px;
-      top: -20px;
-      z-index: 100;
-      animation: fall linear forwards;
-    }
-
-    @keyframes fall {
-      to {
-        transform: translateY(110vh) rotate(520deg);
-        opacity: 0;
-      }
-    }
-  </style>
-</head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Un viaje hasta la Luna ❤️</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050617;color:white;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+#space{position:fixed;inset:0;width:100%;height:100%;display:block}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,15,.55) 100%)}
+.caption{position:fixed;top:6%;left:50%;transform:translateX(-50%);width:min(90%,700px);text-align:center;text-shadow:0 2px 18px #000;pointer-events:none}
+#phase{font-size:clamp(14px,2.3vw,20px);letter-spacing:.18em;text-transform:uppercase;color:#c9c8ff;opacity:.9}
+#sub{font-size:clamp(12px,1.8vw,16px);margin-top:9px;color:#e9e7ff;opacity:.8}
+.controls{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center}
+button{border:1px solid #ffffff55;background:#ffffff16;color:#fff;padding:11px 20px;border-radius:999px;font-size:14px;backdrop-filter:blur(10px);cursor:pointer;box-shadow:0 0 24px #a855f733}button:hover{background:#ffffff2b;transform:translateY(-1px)}
+#hint{position:fixed;bottom:78px;left:0;right:0;text-align:center;color:#bdbbda;font-size:12px;opacity:.7}
+</style></head>
 <body>
-
-  <div id="hearts"></div>
-
-  <div class="container" id="question">
-    <div class="couple">👩‍❤️‍👨</div>
-    <h1>¿Quieres ser mi reina,<br>mi novia, mi todo?</h1>
-    <p class="subtitle">
-      Hay preguntas que solo se hacen una vez en la vida.<br>
-      Esta es la mía.
-    </p>
-
-    <div class="buttons">
-      <button id="yes">Sí, acepto</button>
-      <button id="no">No</button>
-    </div>
-  </div>
-
-  <div class="container response" id="response">
-    <div class="couple">🥰👩‍❤️‍👨</div>
-    <h2>Ahora eres oficialmente<br>mi reina</h2>
-    <p>
-      Gracias por confiar en mí.<br>
-      Prometo cuidarte, respetarte y amarte<br>
-      cada día de mi vida.
-    </p>
-  </div>
-
-  <!-- Botón de música -->
-  <button class="music-btn" id="musicBtn" title="Música">🎵</button>
-
-  <!-- Música romántica (funciona) -->
-  <audio id="bgMusic" loop preload="auto">
-    <source src="https://archive.org/download/soundcloud-382924121/Romantic_Piano_-_No_Copyright_Wedding_Background_Music_For_Videos_Films-382924121.mp3" type="audio/mpeg">
-  </audio>
-
-  <script>
-    // Corazones flotantes
-    const heartsContainer = document.getElementById('hearts');
-    const heartEmojis = ['💖', '💕', '💗', '💓', '❤️'];
-
-    for (let i = 0; i < 15; i++) {
-      const heart = document.createElement('div');
-      heart.classList.add('heart');
-      heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
-      heart.style.left = Math.random() * 100 + 'vw';
-      heart.style.animationDuration = (Math.random() * 5 + 7) + 's';
-      heart.style.animationDelay = Math.random() * 8 + 's';
-      heart.style.fontSize = (Math.random() * 12 + 14) + 'px';
-      heartsContainer.appendChild(heart);
-    }
-
-    const btnYes = document.getElementById('yes');
-    const btnNo = document.getElementById('no');
-    const question = document.getElementById('question');
-    const response = document.getElementById('response');
-    const musicBtn = document.getElementById('musicBtn');
-    const bgMusic = document.getElementById('bgMusic');
-
-    let isPlaying = false;
-
-    // Intentar reproducir automáticamente al cargar
-    window.addEventListener('load', () => {
-      bgMusic.volume = 0.6;
-      const playPromise = bgMusic.play();
-      
-      if (playPromise !== undefined) {
-        playPromise.then(() => {
-          isPlaying = true;
-          musicBtn.textContent = '🔊';
-        }).catch(() => {
-          // El navegador bloqueó el autoplay (normal)
-          isPlaying = false;
-          musicBtn.textContent = '🎵';
-        });
-      }
-    });
-
-    // Botón de música
-    musicBtn.addEventListener('click', () => {
-      if (isPlaying) {
-        bgMusic.pause();
-        musicBtn.textContent = '🎵';
-      } else {
-        bgMusic.play();
-        musicBtn.textContent = '🔊';
-      }
-      isPlaying = !isPlaying;
-    });
-
-    btnYes.addEventListener('click', () => {
-      question.style.display = 'none';
-      response.style.display = 'block';
-      createConfetti();
-
-      // Asegurar que suene la música al aceptar
-      if (!isPlaying) {
-        bgMusic.play();
-        isPlaying = true;
-        musicBtn.textContent = '🔊';
-      }
-    });
-
-    btnNo.addEventListener('click', () => {
-      alert('Está bien… el botón de arriba seguirá esperando 🥺');
-    });
-
-    function createConfetti() {
-      const colors = ['#be123c', '#e11d48', '#fb7185', '#fda4af', '#fecdd3', '#9f1239'];
-      
-      for (let i = 0; i < 90; i++) {
-        const confetti = document.createElement('div');
-        confetti.classList.add('confetti');
-        confetti.style.left = Math.random() * 100 + 'vw';
-        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
-        confetti.style.width = (Math.random() * 7 + 6) + 'px';
-        confetti.style.height = confetti.style.width;
-        confetti.style.animationDuration = (Math.random() * 2.2 + 2.6) + 's';
-        confetti.style.animationDelay = Math.random() * 0.6 + 's';
-        document.body.appendChild(confetti);
-
-        setTimeout(() => confetti.remove(), 4500);
-      }
-    }
-  </script>
-</body>
-</html>
+<canvas id="space"></canvas><div class="vignette"></div>
+<div class="caption"><div id="phase">Preparando el despegue</div><div id="sub">Hay mensajes que merecen llegar hasta las estrellas…</div></div>
+<div id="hint">Un pequeño viaje por el universo, solo para ti ❤️</div>
+<div class="controls"><button id="replay">↻ Volver a comenzar</button></div>
+<script>
+const canvas=document.getElementById('space'),ctx=canvas.getContext('2d');let W,H,dpr, start=performance.now(),duration=26000;
+function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',resize);resize();
+const rand=(a,b)=>a+Math.random()*(b-a);const stars=Array.from({length:230},()=>({x:Math.random(),y:Math.random(),r:rand(.5,1.8),p:rand(0,6.28),s:rand(.5,1.8)}));
+function text(t,x,y,size,color='white',align='center',glow=0){ctx.save();ctx.textAlign=align;ctx.font=`800 ${size}px system-ui`;ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=glow;ctx.fillText(t,x,y);ctx.restore()}
+function heart(x,y,s,a=1){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.globalAlpha=a;ctx.beginPath();ctx.moveTo(0,8);ctx.bezierCurveTo(-28,-10,-18,-28,0,-13);ctx.bezierCurveTo(18,-28,28,-10,0,8);ctx.fillStyle='#ff4fa3';ctx.shadowColor='#ff4fa3';ctx.shadowBlur=20;ctx.fill();ctx.restore()}
+function bg(t){let g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#080b2b');g.addColorStop(.55,'#111044');g.addColorStop(1,'#260d3d');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+// nebulae
+for(let i=0;i<4;i++){let x=W*(.18+i*.23)+Math.sin(t*.0002+i)*35,y=H*(.25+(i%2)*.3);let rg=ctx.createRadialGradient(x,y,0,x,y,W*.22);rg.addColorStop(0,['#7635ad22','#1e9acb20','#d43b8d20','#5840b522'][i]);rg.addColorStop(1,'transparent');ctx.fillStyle=rg;ctx.fillRect(0,0,W,H)}
+stars.forEach(s=>{let a=.35+.65*(.5+.5*Math.sin(t*.001*s.s+s.p));ctx.globalAlpha=a;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r,0,7);ctx.fill()});ctx.globalAlpha=1}
+function earth(x,y,r){let g=ctx.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);g.addColorStop(0,'#62d9ff');g.addColorStop(.55,'#1678ce');g.addColorStop(1,'#071a5b');ctx.fillStyle=g;ctx.shadowColor='#36c8ff';ctx.shadowBlur=35;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.shadowBlur=0;ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.clip();ctx.fillStyle='#35c78c';ctx.beginPath();ctx.ellipse(x-r*.2,y-r*.12,r*.27,r*.14,-.4,0,7);ctx.ellipse(x+r*.35,y+r*.25,r*.2,r*.1,.6,0,7);ctx.ellipse(x-r*.45,y+r*.38,r*.12,r*.2,.2,0,7);ctx.fill();ctx.restore()}
+function moon(x,y,r){let g=ctx.createRadialGradient(x-r*.3,y-r*.4,1,x,y,r);g.addColorStop(0,'#fff');g.addColorStop(1,'#888cae');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();for(let i=0;i<18;i++){let a=i*2.4,rr=r*(.2+(i%4)*.16),cx=x+Math.cos(a)*rr,cy=y+Math.sin(a)*rr;ctx.fillStyle='#777c9c55';ctx.beginPath();ctx.arc(cx,cy,r*.035,0,7);ctx.fill()}}
+function rocket(x,y,scale,angle=0,flame=true){ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(scale,scale);if(flame){let fg=ctx.createLinearGradient(0,25,0,105);fg.addColorStop(0,'#fff8a5');fg.addColorStop(.4,'#ff9d32');fg.addColorStop(1,'#fa3e9b00');ctx.fillStyle=fg;ctx.beginPath();ctx.moveTo(-12,25);ctx.quadraticCurveTo(-24,65,0,108);ctx.quadraticCurveTo(24,65,12,25);ctx.fill()}
+ctx.fillStyle='#f5f5ff';ctx.beginPath();ctx.moveTo(0,-58);ctx.quadraticCurveTo(29,-26,23,28);ctx.lineTo(-23,28);ctx.quadraticCurveTo(-29,-26,0,-58);ctx.fill();ctx.fillStyle='#f04472';ctx.beginPath();ctx.moveTo(0,-58);ctx.quadraticCurveTo(20,-37,20,-23);ctx.lineTo(-20,-23);ctx.quadraticCurveTo(-20,-37,0,-58);ctx.fill();ctx.fillStyle='#ef4778';ctx.beginPath();ctx.moveTo(-21,12);ctx.lineTo(-43,42);ctx.lineTo(-18,32);ctx.fill();ctx.beginPath();ctx.moveTo(21,12);ctx.lineTo(43,42);ctx.lineTo(18,32);ctx.fill();ctx.fillStyle='#41d7ff';ctx.strokeStyle='#a6f1ff';ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,-7,11,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#aab3d2';ctx.fillRect(-8,27,16,6);ctx.restore()}
+function astronaut(x,y,s,sign){ctx.save();ctx.translate(x,y);ctx.scale(s,s); // body
+ctx.fillStyle='#e9efff';ctx.strokeStyle='#9da9d0';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(-25,-4,50,66,15);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(0,-35,34,0,7);ctx.fillStyle='#f4f6ff';ctx.fill();ctx.stroke();let visor=ctx.createLinearGradient(-20,-55,20,-10);visor.addColorStop(0,'#1b4778');visor.addColorStop(1,'#080d29');ctx.fillStyle=visor;ctx.beginPath();ctx.ellipse(0,-34,25,20,0,0,7);ctx.fill();ctx.strokeStyle='#8deaff';ctx.lineWidth=2;ctx.stroke();heart(9,-39,0.23,.9);
+ctx.strokeStyle='#e9efff';ctx.lineWidth=13;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-21,8);ctx.lineTo(-42,28);ctx.moveTo(21,8);ctx.lineTo(42,24);ctx.stroke();ctx.beginPath();ctx.moveTo(-12,58);ctx.lineTo(-17,82);ctx.moveTo(12,58);ctx.lineTo(18,82);ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(-17,84,14,7,0,0,7);ctx.ellipse(18,84,14,7,0,0,7);ctx.fill();ctx.fillStyle='#7c8baa';ctx.fillRect(-13,8,26,20);ctx.fillStyle='#ff668e';ctx.fillRect(-5,14,10,7);
+if(sign){ctx.save();ctx.translate(52,-8);ctx.rotate(-.06);ctx.fillStyle='#261b48';ctx.strokeStyle='#ff8bc7';ctx.lineWidth=3;ctx.shadowColor='#ff4fa3';ctx.shadowBlur=24;ctx.beginPath();ctx.roundRect(-5,-35,142,74,9);ctx.fill();ctx.stroke();ctx.shadowBlur=0;text('TE QUIERO',66,9,17,'#fff','center',18);ctx.restore()}
+ctx.restore()}
+function frame(now){let t=(now-start)%duration;bg(now);let cx=W/2,cy=H*.55,small=Math.min(W/900,H/650);let phase=document.getElementById('phase'),sub=document.getElementById('sub');
+// earth stays as origin, then drifts away
+if(t<10000){let er=Math.min(W,H)*.19;earth(W*.16,H*.94,er);}
+if(t<5500){let p=t/5500,x=W*.17+p*W*.38,y=H*.73-p*H*.65;rocket(x,y,Math.max(.55,small*.9),-.28,true);phase.textContent='Desde la Tierra…';sub.textContent='Un viaje enorme para llevarte un pequeño mensaje ❤️';for(let i=0;i<8;i++)heart(W*.1+Math.sin(now*.002+i)*35,H*.65+i*13,.22,.6)}
+else if(t<12000){let p=(t-5500)/6500;rocket(W*.18+p*W*.68,H*.48+Math.sin(p*9)*H*.12,.7*small,-.25,true);phase.textContent='Hasta las estrellas';sub.textContent='Ni la distancia más grande sería demasiado';for(let i=0;i<7;i++)heart(W*(.2+i*.1),H*(.25+(i%3)*.17),.2,.55)}
+else {let mx=W*.72,my=H*.84,mr=Math.min(W,H)*.32;moon(mx,my,mr);ctx.fillStyle='#aeb1c8';ctx.beginPath();ctx.moveTo(0,H*.91);ctx.quadraticCurveTo(W*.4,H*.79,W,H*.91);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fill();if(t<15700){let p=(t-12000)/3700;rocket(W*.48+p*W*.24,H*.25+p*H*.48,.78*small,.15,true);phase.textContent='Destino: la Luna';sub.textContent='Aterrizaje confirmado 🌕'}else{phase.textContent='Una entrega especial';sub.textContent='Porque hay alguien que hace brillar mi universo';let appear=Math.min(1,(t-15700)/1500);ctx.save();ctx.globalAlpha=appear;astronaut(W*.43,H*.69,Math.min(W,H)/650,true);ctx.restore();if(t>18400){for(let i=0;i<9;i++){let a=now*.0006+i*6.28/9;heart(W*.43+Math.cos(a)*Math.min(W,H)*(.16+.025*Math.sin(now*.002+i)),H*.56+Math.sin(a)*Math.min(W,H)*.13,.35,.9)}text('TE QUIERO',W*.5,H*.18,Math.min(42,W*.075),'#ff9bd0','center',30);text('…hasta la Luna y de regreso. ❤️',W*.5,H*.24,Math.min(18,W*.035),'#fff','center',12)}}}
+requestAnimationFrame(frame)}requestAnimationFrame(frame);
+document.getElementById('replay').addEventListener('click',()=>{start=performance.now()});
+</script></body></html>
